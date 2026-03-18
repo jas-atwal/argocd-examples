@@ -4,6 +4,9 @@ metadata:
   name: {{ .Values.appName }}
   labels:
     app: {{ .Values.appName }}
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-type: "external"
+    service.beta.kubernetes.io/aws-load-balancer-nlb-target-type: "ip"
 spec:
   ports:
   - port: 80
@@ -12,4 +15,4 @@ spec:
   selector:
     app: {{ .Values.appName }}
     tier: frontend
-  type: NodePort
+  type: LoadBalancer  # Change from NodePort to LoadBalancer
